@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Материалы — Психология стресса</title>
+    <style>
+      :root {
+        --ink: #14303a;
+        --bg: #f1f6f6;
+        --card: #fff;
+        --a: #2a8a82;
+        --ad: #1c6963;
+        --sun: #f4c24f;
+        --line: #d3e0e1;
+        --soft: #dff0ee;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.65 -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-text-size-adjust: 100%;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.18;
+        margin: 0 0 0.5em;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 7vw, 3.4rem);
+      }
+      h2 {
+        font-size: 1.65rem;
+      }
+      h3 {
+        font-size: 1.15rem;
+      }
+      a {
+        color: var(--ad);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--sun);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--ink);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .bar {
+        max-width: 1040px;
+        margin: auto;
+        padding: 10px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font:
+          700 1.2rem Georgia,
+          serif;
+        color: #fff;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      nav a {
+        color: #cfe3e5;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.95rem;
+      }
+      nav a:hover {
+        background: #26475a;
+      }
+      nav a[aria-current="page"] {
+        background: var(--sun);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      main {
+        max-width: 1040px;
+        margin: auto;
+        padding: 28px 18px 70px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 36px;
+        align-items: center;
+        padding: 34px;
+        margin: 0 0 44px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, var(--soft), #fff 70%);
+        border: 1px solid var(--line);
+      }
+      .hero p {
+        max-width: 55ch;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--a);
+        color: #fff;
+        border: 0;
+        padding: 13px 24px;
+        border-radius: 999px;
+        font: 600 1rem inherit;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        margin: 4px 6px 4px 0;
+      }
+      .btn:hover {
+        background: var(--ad);
+      }
+      .btn.alt {
+        background: var(--sun);
+        color: var(--ink);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        border-top: 5px solid var(--a);
+      }
+      .card:nth-child(2n) {
+        border-top-color: var(--sun);
+      }
+      .card:nth-child(3n) {
+        border-top-color: #6aa7c9;
+      }
+      figure {
+        margin: 0;
+      }
+      figure.ph {
+        position: relative;
+        aspect-ratio: 4/3;
+        border-radius: 16px;
+        overflow: hidden;
+        height: auto;
+        background:
+          radial-gradient(circle at 30% 35%, #f4c24f 0 14%, transparent 15%),
+          radial-gradient(circle at 65% 60%, #2a8a82 0 30%, transparent 31%),
+          radial-gradient(circle at 45% 55%, #bfe0dc 0 48%, transparent 49%),
+          #e3f1ef;
+      }
+      figure.ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      figcaption {
+        font-size: 0.88rem;
+        color: #52707a;
+        margin-top: 8px;
+      }
+      .video {
+        position: relative;
+        padding-top: 56.25%;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d1f26;
+      }
+      .video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      section {
+        margin-bottom: 46px;
+      }
+      .q {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      .q p {
+        margin: 0 0 8px;
+        font-weight: 600;
+      }
+      .q label {
+        display: inline-block;
+        margin: 4px 8px 4px 0;
+        padding: 7px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .q label:has(input:checked) {
+        background: var(--a);
+        color: #fff;
+        border-color: var(--a);
+      }
+      .q input {
+        position: absolute;
+        opacity: 0;
+      }
+      .q label:has(input:focus-visible) {
+        outline: 3px solid var(--sun);
+      }
+      #result {
+        display: none;
+        margin-top: 22px;
+      }
+      .bar-out {
+        height: 16px;
+        background: var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 12px 0;
+      }
+      .bar-in {
+        height: 100%;
+        width: 0;
+        background: var(--a);
+        transition: width 0.6s;
+      }
+      .breath {
+        text-align: center;
+      }
+      .circle {
+        width: 140px;
+        height: 140px;
+        margin: 18px auto;
+        border-radius: 50%;
+        background: var(--a);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        transition: transform 4s ease-in-out;
+      }
+      .circle.in {
+        transform: scale(1.5);
+      }
+      footer {
+        background: var(--ink);
+        color: #a9c4c9;
+        text-align: center;
+        padding: 22px;
+        font-size: 0.9rem;
+      }
+      #top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--ink);
+        color: #fff;
+        font-size: 1.3rem;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0004;
+      }
+      ul.links {
+        padding-left: 20px;
+      }
+      @media (max-width: 700px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .circle,
+        .bar-in {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body id="start">
+    <header>
+      <div class="bar">
+        <a class="logo" href="index.html">Психология стресса</a>
+        <nav aria-label="Главное меню">
+          <a href="index.html">Главная</a>
+          <a href="materials.html" aria-current="page">Материалы</a>
+          <a href="test.html">Тест</a>
+          <a href="about.html">Об авторе</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <h1>Материалы</h1>
+      <section>
+        <h2>Что такое стресс</h2>
+        <p>
+          Стресс — реакция организма на требования, которые кажутся сложнее
+          имеющихся ресурсов. Короткий стресс мобилизует, длительный истощает:
+          появляются раздражительность, нарушения сна, снижение концентрации.
+        </p>
+        <figure class="ph">
+          <img
+            src="images/photo2.jpg"
+            alt="Иллюстрация: стадии стресса"
+            onerror="this.remove()"
+          />
+          <figcaption>
+            Стадии стресса по Г. Селье: тревога, сопротивление, истощение
+          </figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>Видеолекция</h2>
+        <div class="video">
+          <iframe
+            src="images/video.mp4"
+            title="Видеолекция"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p>
+          <small
+            >Замените VIDEO_ID на код вашего видео или вставьте файл через
+            &lt;video src="video/lecture.mp4" controls&gt;.</small
+          >
+        </p>
+      </section>
+      <section>
+        <h2>Внешние материалы</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Презентация</h3>
+            <p>Интерактивная презентация с триггерами.</p>
+            <a href="#" target="_blank" rel="noopener">Открыть презентацию</a>
+          </div>
+          <div class="card">
+            <h3>Электронный справочник</h3>
+            <p>Термины: стресс, копинг, дистресс, эустресс.</p>
+            <a href="#" target="_blank" rel="noopener">Открыть справочник</a>
+          </div>
+          <div class="card">
+            <h3>Реферат</h3>
+            <p>«Психологические механизмы совладания со стрессом».</p>
+            <a href="docs/referat.docx" download>Скачать реферат</a>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Три приёма саморегуляции</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Дыхание 4–6</h3>
+            <p>Вдох на 4 счёта, выдох на 6. Повторите 5 раз.</p>
+          </div>
+          <div class="card">
+            <h3>Заземление</h3>
+            <p>Назовите 5 предметов вокруг, 4 звука и 3 ощущения тела.</p>
+          </div>
+          <div class="card">
+            <h3>Перерывы</h3>
+            <p>Каждые 50 минут занятий — 10 минут без экрана.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Попробуйте: дыхание 4–6</h2>
+        <div class="card breath">
+          <p>
+            Нажмите кнопку и дышите вместе с кругом: круг растёт — вдох,
+            уменьшается — выдох.
+          </p>
+          <div class="circle" id="c">Готовы?</div>
+          <button class="btn" id="b" type="button">Начать</button>
+        </div>
+      </section>
+      <script>
+        let t = null,
+          inh = false;
+        const c = document.getElementById("c"),
+          b = document.getElementById("b");
+        function step() {
+          inh = !inh;
+          c.classList.toggle("in", inh);
+          c.textContent = inh ? "Вдох" : "Выдох";
+          c.style.transitionDuration = inh ? "4s" : "6s";
+          t = setTimeout(step, inh ? 4000 : 6000);
+        }
+        b.onclick = () => {
+          if (t) {
+            clearTimeout(t);
+            t = null;
+            c.classList.remove("in");
+            c.textContent = "Готовы?";
+            b.textContent = "Начать";
+          } else {
+            inh = false;
+            b.textContent = "Стоп";
+            step();
+          }
+        };
+      </script>
+    </main>
+    <footer>
+      © 2026 · Итоговый проект по дисциплине «Информационные технологии»
+    </footer>
+    <button id="top" aria-label="Наверх" onclick="window.scrollTo({ top: 0 })">
+      ↑
+    </button>
+  </body>
+</html>
